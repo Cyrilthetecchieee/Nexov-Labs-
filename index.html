@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexov Labs</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://cdn.w-nest.net" crossorigin>
+<link rel="preload" href="https://cdn.w-nest.net/assets/font/40cac64df751/schibsted-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.w-nest.net/assets/font/c437382ac589/schibsted-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.w-nest.net/assets/font/baa0ca9e1769/schibsted-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.w-nest.net/assets/image/3916203b2869/sky.webp" as="image" fetchpriority="high">
+<link rel="preload" href="https://cdn.w-nest.net/assets/image/0300d5650d28/hand-marble.webp" as="image" fetchpriority="high">
+<link rel="preload" href="https://cdn.w-nest.net/assets/image/ff7b8912221a/hand-glass.webp" as="image" fetchpriority="high">
+<style>
+@font-face{font-family:"Halvane Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url("https://cdn.w-nest.net/assets/font/baa0ca9e1769/schibsted-grotesk-400.woff2") format("woff2")}
+@font-face{font-family:"Halvane Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url("https://cdn.w-nest.net/assets/font/c437382ac589/schibsted-grotesk-600.woff2") format("woff2")}
+@font-face{font-family:"Halvane Grotesk";font-style:normal;font-weight:800;font-display:swap;src:url("https://cdn.w-nest.net/assets/font/40cac64df751/schibsted-grotesk-800.woff2") format("woff2")}
+
+:root{color-scheme:light dark}
+*,::after,::before{box-sizing:border-box;border:0 solid;margin:0;padding:0}
+html{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4}
+body{margin:0;overflow-x:hidden;font-family:Inter,Arial,sans-serif}
+h1,h2,h3{font-size:inherit;font-weight:inherit}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+b{font-weight:bolder}
+ol,ul{list-style:none}
+img,svg{vertical-align:middle;display:block}
+img{max-width:100%;height:auto}
+
+.lp-canvas{background:var(--lp-bg);width:100%;color:var(--lp-fg);display:flow-root;overflow:clip;container-type:inline-size}
+.lp-canvas a{min-height:44px;min-width:44px;color:inherit;align-items:center;text-decoration:none;display:inline-flex}
+.lp-canvas a:focus-visible{outline:2px solid #0000;outline-offset:3px;box-shadow:0 0 0 3px #0b0d10,0 0 0 6px #fbfdf8}
+.lp-canvas :is(h1,h2,h3){letter-spacing:var(--lp-heading-spacing);font-weight:var(--lp-heading-weight)}
+.lp-canvas.has-motion [data-motion-section]{opacity:1;transition:none;transform:none}
+
+.lp-halvane{--hlv-sand:var(--lp-bg,#f1e6dc);--hlv-ink:var(--lp-fg,#121214);--hlv-blue:var(--lp-accent,#2337ff);--hlv-glow:var(--lp-secondary,#7f8cff);--hlv-deep:#0c17a8;--hlv-grey:#3a3a40;--hlv-font:"Halvane Grotesk","Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--hlv-ease:cubic-bezier(.16,1,.3,1);background:var(--hlv-sand);color:var(--hlv-ink);overflow:clip}
+.lp-halvane .hlv-page{background:var(--hlv-sand);color:var(--hlv-ink);font-family:var(--hlv-font);font-size:16px;line-height:1.45;position:relative}
+.lp-halvane .hlv-page :where(a){color:inherit;text-decoration:none}
+.lp-halvane .hlv-page :where(p,h1,h2,h3,ul,ol,li,figure){margin:0;padding:0;list-style:none}
+.lp-halvane .hlv-page :where(img){max-width:none;display:block}
+.lp-halvane .hlv-page :where(a):focus-visible{outline:2px solid var(--hlv-blue);outline-offset:4px;border-radius:4px}
+
+/* Hero (compositor-accelerated scroll stage) */
+.lp-halvane .hlv-hero{height:320svh;position:relative}
+.lp-halvane .hlv-stage{isolation:isolate;--hlv-w:calc(100cqw / 1440);--hlv-my:57.8%;--hlv-p:var(--scrub-progress,0);--hlv-g0:clamp(0,var(--hlv-p) / .36,1);--hlv-g:calc(var(--hlv-g0) * var(--hlv-g0) * (3 - 2 * var(--hlv-g0)));--hlv-t:clamp(0,(var(--hlv-p) - .36) / .22,1);--hlv-f0:clamp(0,(var(--hlv-p) - .56) / .3,1);--hlv-f:calc(var(--hlv-f0) * var(--hlv-f0));height:100svh;min-height:600px;position:sticky;top:0;overflow:clip;container:hlv/size;contain:layout paint style}
+.lp-halvane .hlv-sky{z-index:0;transform:translateZ(0) scale(calc(1 + .08 * var(--hlv-g)));transform-origin:50% var(--hlv-my);position:absolute;inset:0;will-change:transform;backface-visibility:hidden}
+.lp-halvane .hlv-sky img{object-fit:cover;width:100%;height:100%}
+.lp-halvane .hlv-halo{z-index:1;pointer-events:none;background:radial-gradient(42% 34% at 50% var(--hlv-my),#fffcf7d9 0%,#fffaf459 45%,#fffaf400 100%);opacity:calc(.75 + .25 * var(--hlv-t));position:absolute;inset:0;will-change:opacity;transform:translateZ(0)}
+.lp-halvane .hlv-world{z-index:2;width:calc(1440 * var(--hlv-w));height:calc(900 * var(--hlv-w));left:calc(50% - 720 * var(--hlv-w));top:calc(var(--hlv-my) - 520 * var(--hlv-w));transform-origin:50% 57.78%;transform:translateZ(0) scale(calc(1 + .55 * var(--hlv-g) + .25 * var(--hlv-f)));position:absolute;will-change:transform;backface-visibility:hidden}
+.lp-halvane .hlv-orbits{transform-origin:50% 57.78%;width:100%;height:100%;transform:translateZ(0) rotate(calc(-4deg * var(--hlv-g)));position:absolute;inset:0;overflow:visible;will-change:transform;backface-visibility:hidden}
+.lp-halvane .hlv-orbit{fill:none;stroke:#ffffffe6;stroke-width:1.2px;stroke-dasharray:1 0}
+.lp-halvane .hlv-orbit-b{stroke:#46465a59}
+.lp-halvane .hlv-orbit-c{stroke:#ffffffbf}
+.lp-halvane .hlv-star{width:calc(18px * var(--hlv-s));height:calc(18px * var(--hlv-s));left:calc(var(--hlv-x) / 1440 * 100%);top:calc(var(--hlv-y) / 900 * 100%);fill:var(--hlv-ink);opacity:.72;position:absolute;translate:-50% -50%}
+.lp-halvane .hlv-hands{position:absolute;inset:0}
+.lp-halvane .hlv-hand{display:block;position:absolute;will-change:transform;backface-visibility:hidden;transform:translateZ(0)}
+.lp-halvane .hlv-hand-in{width:100%;height:100%;display:block;will-change:transform,opacity}
+.lp-halvane .hlv-hand img{object-fit:fill;width:100%;height:100%}
+.lp-halvane .hlv-hand-stone{aspect-ratio:1355/417;width:54.1667%;translate:calc(16.5 / 780 * 100% * var(--hlv-g)) 0;filter:drop-shadow(0 18px 22px #5a402c29);top:49.0482%;left:-4.98972%;isolation:isolate}
+.lp-halvane .hlv-hand-light{aspect-ratio:1426/448;width:56.9444%;translate:calc(-16.5 / 820 * 100% * var(--hlv-g)) 0;filter:drop-shadow(0 0 26px #2337ff52) drop-shadow(0 18px 22px #141e7824);top:48.0027%;left:50.8617%;isolation:isolate}
+.lp-halvane .hlv-lit{-webkit-mask-image:linear-gradient(to right,transparent 45%,#000 55%);mask-image:linear-gradient(to right,transparent 45%,#000 55%);-webkit-mask-size:240% 100%;mask-size:240% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:calc(var(--hlv-t) * 100%) 0;mask-position:calc(var(--hlv-t) * 100%) 0;position:absolute;inset:0;transform:translateZ(0)}
+.lp-halvane .hlv-vein{pointer-events:none;mix-blend-mode:screen;-webkit-mask:var(--hlv-mask) 0 0 / 100% 100% no-repeat;mask:var(--hlv-mask) 0 0 / 100% 100% no-repeat;background:linear-gradient(to right,#5a78ff00 42%,#6e8cff73 48%,#c8d4ff8c 51%,#5a78ff00 55%) 0 0 / 240% 100% no-repeat;background-position:calc(var(--hlv-t) * 100%) 0;opacity:calc(min(1,var(--hlv-t) * 6) * min(1,(1 - var(--hlv-t)) * 6));position:absolute;inset:0;will-change:opacity}
+.lp-halvane .hlv-spark{z-index:3;width:0;height:0;position:absolute;top:57.78%;left:50%}
+.lp-halvane .hlv-spark-core{width:calc(120 * var(--hlv-w));aspect-ratio:1;translate:-50% -50%;scale:calc(1 + 2.2 * var(--hlv-t));background:radial-gradient(circle,#fff 0%,#fffffff2 8%,#d6deff8c 20%,#788cff24 42%,#2337ff00 68%);border-radius:50%;position:absolute;top:0;left:0;will-change:transform,opacity}
+.lp-halvane .hlv-spark-star{width:calc(64 * var(--hlv-w));height:calc(64 * var(--hlv-w));fill:#fff;translate:-50% -50%;rotate:calc(45deg * var(--hlv-t));scale:calc(1 + 1.1 * var(--hlv-t));filter:drop-shadow(0 0 6px #ffffffe6);position:absolute;top:0;left:0;will-change:transform,opacity}
+
+/* Compact 100cqmax radial gradient scaled cleanly on GPU (9x less VRAM, zero tile flicker) */
+.lp-halvane .hlv-flood{z-index:6;pointer-events:none;left:50%;top:var(--hlv-my);width:100cqmax;height:100cqmax;border-radius:50%;background:radial-gradient(circle,#fff 0%,#fff 32%,#f6f7ffeb 55%,#bec8ff80 80%,#96a5ff00 100%);transform:translate3d(-50%,-50%,0) scale(calc(var(--hlv-f) * 3.1 + .04));opacity:min(1,var(--hlv-f) * 10);position:absolute;will-change:transform,opacity;backface-visibility:hidden}
+.lp-halvane .hlv-flood-blue{z-index:7;inset:0;width:auto;height:auto;border-radius:0;transform:translateZ(0);--hlv-b:clamp(0,(var(--hlv-p) - .84) / .07,1);background:radial-gradient(70% 55% at 50% var(--hlv-my),#465aff8c 0%,#465aff00 100%),linear-gradient(180deg,#2638ff 0%,#1e30f0 100%);opacity:var(--hlv-b);will-change:opacity}
+.lp-halvane .hlv-flare{left:50%;top:var(--hlv-my);z-index:8;pointer-events:none;width:calc(420 * var(--hlv-w));aspect-ratio:1;--hlv-e:clamp(0,(var(--hlv-p) - .86) / .1,1);opacity:var(--hlv-e);transform:translate(-50%,-50%) scale(calc(.4 + .6 * var(--hlv-e))) rotate(calc(-30deg + 30deg * var(--hlv-e)));background:radial-gradient(circle,#ffffff8c 0%,#aab9ff40 30%,#788cff00 68%);position:absolute;will-change:transform,opacity}
+.lp-halvane .hlv-flare-star{fill:#fff;filter:drop-shadow(0 0 10px #fffffff2) drop-shadow(0 0 30px #a0afffe6);width:40%;height:40%;position:absolute;inset:30%}
+
+.lp-halvane .hlv-nav{z-index:5;height:84px;opacity:calc(1 - var(--hlv-g) * 1.4);justify-content:space-between;align-items:center;padding:0 clamp(20px,3.1vw,46px);font-size:15px;display:flex;position:absolute;top:0;left:0;right:0;will-change:opacity}
+.lp-halvane .hlv-brand{letter-spacing:-.02em;color:var(--hlv-ink);align-items:center;gap:10px;font-size:21px;font-weight:800;display:inline-flex;white-space:nowrap}
+.lp-halvane .hlv-brand-star{fill:currentColor;width:22px;height:22px;flex:none}
+.lp-halvane .hlv-links,.lp-halvane .hlv-links li{align-items:center;display:flex}
+.lp-halvane .hlv-links li+li::before{content:"";background:#12121459;width:1px;height:14px;margin:0 clamp(10px,1.6vw,28px)}
+.lp-halvane .hlv-links a{color:#29292e;padding:8px 2px;font-weight:400;position:relative;white-space:nowrap}
+.lp-halvane .hlv-links a[aria-current="page"]{color:var(--hlv-ink);font-weight:600}
+.lp-halvane .hlv-links a[aria-current="page"]::after{content:"";background:var(--hlv-ink);height:2px;position:absolute;bottom:-4px;left:-6px;right:-6px}
+.lp-halvane .hlv-links a:hover{color:var(--hlv-ink)}
+.lp-halvane .hlv-pill{background:var(--hlv-ink);color:#fff;height:44px;transition:transform .25s var(--hlv-ease);border-radius:999px;align-items:center;gap:12px;padding:0 20px 0 22px;font-size:15px;font-weight:600;display:inline-flex;white-space:nowrap;box-shadow:0 10px 24px -12px #1212148c,inset 0 1px #ffffff24}
+.lp-halvane .hlv-pill span{transition:transform .25s var(--hlv-ease)}
+.lp-halvane .hlv-pill:hover{transform:translateY(-1px)}
+.lp-halvane .hlv-pill:hover span{transform:translateX(4px)}
+.lp-halvane .hlv-pill:active{transform:none}
+
+.lp-halvane .hlv-copy{z-index:4;text-align:center;width:min(1240px,94cqw);transform:translate3d(-50%,calc(-90px * var(--hlv-g)),0);opacity:clamp(0,1 - var(--hlv-g) * 1.25,1);position:absolute;top:max(90px,10.5cqh);left:50%;will-change:transform,opacity}
+.lp-halvane .hlv-eyebrow{letter-spacing:clamp(.16em,.28vw,.36em);text-transform:uppercase;color:#2c2c31;justify-content:center;align-items:center;gap:clamp(10px,1.4vw,18px);font-size:clamp(11px,1vw,13px);font-weight:600;display:flex;white-space:nowrap}
+.lp-halvane .hlv-eyebrow span{padding-left:.32em}
+.lp-halvane .hlv-eyebrow i{background:#1212146b;width:clamp(24px,5vw,72px);height:1px;display:block;flex:none}
+.lp-halvane .hlv-title{letter-spacing:-.045em;color:var(--hlv-ink);margin-top:clamp(14px,2.2cqh,24px);font-size:min(124px,8.6cqw,13.6cqh);font-weight:800;line-height:.98}
+.lp-halvane .hlv-line{overflow-clip-margin:.12em;padding:0 .04em;display:block;overflow:clip}
+.lp-halvane .hlv-line-in{display:block}
+.lp-halvane .hlv-title em{color:var(--hlv-blue);background:linear-gradient(100deg,var(--hlv-blue) 0%,var(--hlv-blue) 40%,#8a97ff 50%,var(--hlv-blue) 60%,var(--hlv-blue) 100%) 0 0 / 300% 100%;-webkit-text-fill-color:transparent;background-position:0 0;-webkit-background-clip:text;background-clip:text;font-style:normal}
+.lp-halvane .hlv-sub{color:#34343a;max-width:min(54ch,90cqw);margin:clamp(12px,2cqh,20px) auto 0;font-size:clamp(15px,1.2cqw,18px);line-height:1.45}
+.lp-halvane .hlv-corner{z-index:4;letter-spacing:.32em;text-transform:uppercase;color:#2c2c31;opacity:calc(1 - var(--hlv-g) * 1.4);border-left:1px solid #12121466;flex-direction:column;gap:7px;padding-left:16px;font-size:13px;font-weight:600;display:flex;position:absolute;top:max(150px,19cqh);right:clamp(20px,3.6vw,54px);will-change:opacity}
+
+/* Shared section typography */
+.lp-halvane .hlv-label{letter-spacing:.32em;text-transform:uppercase;color:#4a4a52;font-size:13px;font-weight:600}
+.lp-halvane .hlv-h2{letter-spacing:-.04em;color:var(--hlv-ink);margin-top:16px;font-size:clamp(40px,5.2vw,76px);font-weight:800;line-height:1}
+.lp-halvane .hlv-p{color:#3a3a40;max-width:44ch;margin-top:18px;font-size:18px;line-height:1.5}
+
+/* Chapter 1: Marks & statement */
+.lp-halvane .hlv-pair{position:relative}
+.lp-halvane .hlv-marks{z-index:1;color:#f4f5ff;view-timeline:--hlv-marks block;background:linear-gradient(#1e30f0 0%,#1829de 55%,#1222c4 100%);place-items:center;min-height:100svh;padding:clamp(64px,8svh,110px) clamp(20px,5vw,80px);display:grid;position:sticky;top:0;contain:paint style}
+.lp-halvane .hlv-marks-in{text-align:center;width:min(1320px,100%);contain:layout style}
+.lp-halvane .hlv-rule-label{letter-spacing:.38em;text-transform:uppercase;color:#dfe3ff;justify-content:center;align-items:center;gap:18px;font-size:13px;font-weight:600;display:flex}
+.lp-halvane .hlv-rule-label i{background:#f0f2ff80;width:80px;height:1px;display:block}
+.lp-halvane .hlv-mark-row{flex-wrap:wrap;justify-content:center;align-items:center;row-gap:16px;margin-top:30px;display:flex}
+.lp-halvane .hlv-mark{color:#fff;letter-spacing:-.01em;align-items:center;gap:9px;padding:6px clamp(14px,1.9vw,28px);font-size:21px;font-weight:600;display:inline-flex;will-change:opacity,transform}
+.lp-halvane .hlv-mark+.hlv-mark{border-left:1px solid #f0f2ff66}
+.lp-halvane .hlv-mark[data-tone="serif"]{font-family:Georgia,"Times New Roman",serif;font-size:25px;font-style:italic;font-weight:400}
+.lp-halvane .hlv-mark[data-tone="wide"]{letter-spacing:.24em;font-size:16px;font-weight:800}
+.lp-halvane .hlv-mark[data-tone="light"]{letter-spacing:-.03em;font-size:24px;font-weight:400}
+.lp-halvane .hlv-mark[data-tone="bold"]{font-weight:800}
+.lp-halvane .hlv-mark[data-tone="mono"]{letter-spacing:.08em;font-family:ui-monospace,Menlo,monospace;font-size:18px;font-weight:600}
+.lp-halvane .hlv-mark-glyph{flex:none;width:20px;height:20px}
+.lp-halvane .hlv-statement{letter-spacing:-.045em;color:#fff;max-width:18ch;margin:clamp(36px,6svh,76px) auto 0;font-size:clamp(36px,5.4vw,84px);font-weight:800;line-height:1.02}
+.lp-halvane .hlv-word{display:inline-block;will-change:opacity,transform}
+.lp-halvane .hlv-marks-p{color:#e4e7ff;max-width:54ch;margin:clamp(20px,3svh,28px) auto 0;font-size:clamp(16px,1.3vw,19px);line-height:1.5}
+
+/* Chapter 2: Services */
+.lp-halvane .hlv-services{z-index:2;background:var(--hlv-sand);border-radius:44px 44px 0 0;padding:clamp(80px,11vw,150px) clamp(20px,5vw,80px) clamp(90px,10vw,140px);position:relative;box-shadow:0 -40px 80px -30px #060a3c80;contain:layout style}
+.lp-halvane .hlv-services::before{content:"";border-radius:inherit;pointer-events:none;background:radial-gradient(60% 40% at 50% 0,#ffffffbf,#fff0);position:absolute;inset:0}
+.lp-halvane .hlv-services-head{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;column-gap:60px;max-width:1280px;margin:0 auto;display:grid;position:relative}
+.lp-halvane .hlv-services-head .hlv-label{grid-column:1/-1}
+.lp-halvane .hlv-services-head .hlv-p{justify-self:end;margin-top:0}
+.lp-halvane .hlv-svc-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,32px);max-width:1280px;margin:clamp(48px,6vw,80px) auto 0;display:grid;position:relative}
+.lp-halvane .hlv-svc{flex-direction:column;display:flex}
+.lp-halvane .hlv-svc-pic{aspect-ratio:4/5;clip-path:inset(0 round 22px);background:#e9ddd2;border-radius:22px;display:block;overflow:hidden;will-change:clip-path;transform:translateZ(0);isolation:isolate}
+.lp-halvane .hlv-svc-pic img{object-fit:cover;width:100%;height:100%}
+.lp-halvane .hlv-svc-n{letter-spacing:.2em;color:var(--hlv-blue);margin-top:22px;font-size:14px;font-weight:600}
+.lp-halvane .hlv-svc-h{letter-spacing:-.03em;margin-top:6px;font-size:30px;font-weight:800}
+.lp-halvane .hlv-svc-p{color:#3a3a40;max-width:32ch;margin-top:8px;font-size:17px;line-height:1.5}
+
+/* Chapter 3: Work 3D orbit carousel (compositor-only dimming instead of GPU filter pass) */
+.lp-halvane .hlv-work{z-index:3;background:#080d3c;height:400svh;position:relative}
+.lp-halvane .hlv-work-stage{color:#f4f5ff;--hlv-u:min(calc(100cqw / 1440),calc(100cqh / 900));--hlv-p:var(--scrub-progress,0);--hlv-turn:calc(var(--hlv-p) * 270deg);background:radial-gradient(90% 70% at 50% 64%,#1b2a9e 0%,#0d1660 45%,#060a30 100%);height:100svh;min-height:620px;position:sticky;top:0;overflow:clip;container:hlvw/size;contain:layout paint style}
+.lp-halvane .hlv-work .hlv-label{color:#c9cfff}
+.lp-halvane .hlv-work .hlv-h2{color:#fff;font-size:clamp(34px,4.3vw,62px);margin-top:10px}
+.lp-halvane .hlv-work .hlv-p{color:#d6dbff;max-width:58ch;margin-top:10px;font-size:clamp(15px,1.15vw,17px);line-height:1.45}
+.lp-halvane .hlv-work-head{z-index:30;max-width:min(860px,90cqw);position:absolute;top:clamp(36px,5.5cqh,64px);left:clamp(20px,5vw,80px)}
+.lp-halvane .hlv-orbit-ring{left:50%;top:calc(58% - 22 * var(--hlv-u));width:calc(1200 * var(--hlv-u));height:calc(220 * var(--hlv-u));z-index:1;position:absolute;translate:-50% -50%}
+.lp-halvane .hlv-orbit-ring svg{width:100%;height:100%;overflow:visible}
+.lp-halvane .hlv-orbit-ring ellipse{fill:none;stroke:#c8d2ff73;stroke-width:1.2px;vector-effect:non-scaling-stroke}
+.lp-halvane .hlv-ring{width:0;height:0;position:absolute;top:58%;left:50%}
+.lp-halvane .hlv-work-item{--hlv-a:calc(90deg - var(--hlv-i) * 90deg + var(--hlv-turn));--hlv-z:calc((sin(var(--hlv-a)) + 1) / 2);--hlv-front:clamp(0,(sin(var(--hlv-a)) - .82) / .18,1);width:calc(520 * var(--hlv-u));transform:translate3d(-50%,-50%,0) translate3d(calc(cos(var(--hlv-a)) * 560 * var(--hlv-u)),calc(sin(var(--hlv-a)) * 92 * var(--hlv-u) - 22 * var(--hlv-u)),0) scale(calc(.42 + .58 * var(--hlv-z)));z-index:calc(2 + round(var(--hlv-z) * 20));position:absolute;top:0;left:0;will-change:transform;backface-visibility:hidden}
+.lp-halvane .hlv-work-pic{aspect-ratio:3/2;border-radius:18px;display:block;overflow:hidden;position:relative;box-shadow:0 40px 80px -36px #000000bf,0 0 0 1px #c8d2ff2e;transform:translateZ(0);isolation:isolate}
+.lp-halvane .hlv-work-pic::after{content:"";position:absolute;inset:0;background:#060a30;opacity:calc((1 - var(--hlv-z)) * .78);pointer-events:none;will-change:opacity}
+.lp-halvane .hlv-work-pic img{object-fit:cover;width:100%;height:100%}
+.lp-halvane .hlv-work-cap{opacity:var(--hlv-front);transform:translate3d(0,calc((1 - var(--hlv-front)) * 14px),0);grid-template-columns:1fr;row-gap:2px;display:grid;position:absolute;top:calc(100% + 16px);left:0;right:0;pointer-events:none;will-change:opacity,transform}
+.lp-halvane .hlv-work-cap b{letter-spacing:-.02em;color:#fff;font-size:clamp(20px,1.8vw,25px);font-weight:800;line-height:1.2}
+.lp-halvane .hlv-work-cap span{color:#d6dbff;grid-column:1;font-size:clamp(14px,1.1vw,16px);line-height:1.4}
+.lp-halvane .hlv-work-cap i{color:#c9cfff;letter-spacing:.12em;grid-area:1/2;font-size:15px;font-style:normal}
+
+/* Chapter 4: Process */
+.lp-halvane .hlv-process{z-index:3;background:var(--hlv-sand);height:340svh;position:relative}
+.lp-halvane .hlv-process-stage{background:radial-gradient(70% 70% at 72% 50%,#fffaf4 0%,var(--hlv-sand) 60%,#e6d8cc 100%);--hlv-p:var(--scrub-progress,0);--hlv-k:calc(var(--hlv-p) * 3);grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;column-gap:clamp(24px,4vw,64px);height:100svh;min-height:620px;padding:clamp(40px,6svh,80px) clamp(20px,5vw,80px);display:grid;position:sticky;top:0;overflow:clip;contain:layout paint style}
+.lp-halvane .hlv-process-copy{contain:layout style}
+.lp-halvane .hlv-process-copy .hlv-h2{font-size:clamp(36px,4.6vw,68px)}
+.lp-halvane .hlv-steps{gap:0;max-width:520px;margin-top:clamp(22px,3.2svh,34px);display:grid}
+.lp-halvane .hlv-step{--hlv-on:clamp(0,1 - abs(var(--hlv-k) - var(--hlv-i) - .5) * 2.2 + .6,1);opacity:calc(.38 + .62 * var(--hlv-on));border-top:1px solid #1212142e;grid-template-columns:48px 1fr;column-gap:12px;padding:clamp(12px,1.7svh,16px) 0;display:grid;will-change:opacity}
+.lp-halvane .hlv-step:last-child{border-bottom:1px solid #1212142e}
+.lp-halvane .hlv-step-n{letter-spacing:.16em;color:var(--hlv-blue);grid-row:1/3;padding-top:9px;font-size:14px;font-weight:600;line-height:1.2}
+.lp-halvane .hlv-step b{letter-spacing:-.03em;font-size:28px;font-weight:800;line-height:1.2;margin-bottom:4px}
+.lp-halvane .hlv-step-p{color:#3a3a40;font-size:16px;line-height:1.45}
+.lp-halvane .hlv-form{aspect-ratio:1;justify-self:center;width:min(620px,46vw,74svh);position:relative;contain:layout style}
+.lp-halvane .hlv-form-ring{width:108%;height:108%;position:absolute;inset:-4%;overflow:visible;transform:rotate(-90deg)}
+.lp-halvane .hlv-form-ring circle{fill:none}
+.lp-halvane .hlv-form-track{stroke:#12121429;stroke-width:.45}
+.lp-halvane .hlv-form-run{stroke:var(--hlv-blue);stroke-width:.9;stroke-dasharray:1 1;stroke-dashoffset:calc(1 - min(1,var(--hlv-p) * 1.15))}
+.lp-halvane .hlv-form-pic{border-radius:50%;position:absolute;inset:6%;overflow:hidden;will-change:opacity;transform:translateZ(0);isolation:isolate}
+.lp-halvane .hlv-form-pic:first-of-type{opacity:1}
+.lp-halvane .hlv-form-pic:nth-of-type(2){opacity:clamp(0,(var(--hlv-k) - .75) * 2,1)}
+.lp-halvane .hlv-form-pic:last-of-type{opacity:clamp(0,(var(--hlv-k) - 1.75) * 2,1)}
+.lp-halvane .hlv-form-pic img{object-fit:cover;width:100%;height:100%}
+
+/* Footer */
+.lp-halvane .hlv-footer{z-index:3;min-height:100svh;color:var(--hlv-ink);view-timeline:--hlv-foot block;flex-direction:column;justify-content:space-between;display:flex;position:relative;overflow:clip;container:hlvf/size;contain:layout style}
+.lp-halvane .hlv-foot-sky{z-index:0;position:absolute;inset:0}
+.lp-halvane .hlv-foot-sky img{object-fit:cover;width:100%;height:100%}
+.lp-halvane .hlv-foot-copy{z-index:3;text-align:center;padding:clamp(56px,10svh,120px) 20px 0;position:relative;will-change:opacity,transform}
+.lp-halvane .hlv-foot-line{letter-spacing:-.045em;font-size:clamp(44px,7.2vw,112px);font-weight:800;line-height:1}
+.lp-halvane .hlv-foot-line em{color:var(--hlv-blue);font-style:normal}
+.lp-halvane .hlv-pill-big{height:56px;margin-top:clamp(22px,3.2svh,34px);padding:0 26px 0 30px;font-size:17px}
+.lp-halvane .hlv-foot-hands{z-index:2;--hlv-fw:calc(100cqw / 1440);position:absolute;inset:0;pointer-events:none}
+.lp-halvane .hlv-foot-hand{position:absolute;top:61%;will-change:transform;backface-visibility:hidden}
+.lp-halvane .hlv-foot-hand img{width:100%;height:auto}
+.lp-halvane .hlv-foot-stone{width:max(calc(620 * var(--hlv-fw)),calc(50cqw + 40px));right:calc(50% + 2px);translate:0 -32.7%}
+.lp-halvane .hlv-foot-light{width:max(calc(650 * var(--hlv-fw)),calc(50cqw + 40px));filter:drop-shadow(0 0 22px #2337ff4d);left:calc(50% + 2px);translate:0 -34.2%}
+.lp-halvane .hlv-foot-spark{width:calc(130 * var(--hlv-fw));aspect-ratio:1;background:radial-gradient(circle,#fff 0%,#ffffffe6 10%,#bec8ff73 28%,#2337ff00 66%);border-radius:50%;position:absolute;top:61%;left:50%;translate:-50% -50%;will-change:opacity,transform}
+.lp-halvane .hlv-foot-bar{z-index:3;color:#2c2c31;background:linear-gradient(#f1e6dc8c,#f1e6dce6);border-top:1px solid #1212142e;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding:20px clamp(20px,3.1vw,46px);font-size:14px;display:flex;position:relative}
+.lp-halvane .hlv-foot-bar ul{gap:clamp(14px,2vw,26px);display:flex;flex-wrap:wrap}
+.lp-halvane .hlv-foot-bar ul a{white-space:nowrap}
+.lp-halvane .hlv-foot-bar a:hover{color:var(--hlv-blue)}
+
+/* Animations (GPU-only properties: transform, opacity, clip-path, stroke-dasharray) */
+@media (prefers-reduced-motion:no-preference){
+  .lp-halvane.has-motion .hlv-sky{animation:1s ease-out both hlv-sky}
+  .lp-halvane.has-motion .hlv-orbit{animation:1.4s cubic-bezier(.45,0,.2,1) both hlv-draw}
+  .lp-halvane.has-motion .hlv-orbit-a{animation-delay:.2s}
+  .lp-halvane.has-motion .hlv-orbit-b{animation-delay:.35s}
+  .lp-halvane.has-motion .hlv-orbit-c{animation-delay:.5s}
+  .lp-halvane.has-motion .hlv-star{animation:hlv-star .8s var(--hlv-ease) both;animation-delay:calc(.4s + var(--hlv-i) * 70ms)}
+  .lp-halvane.has-motion .hlv-hand-stone .hlv-hand-in{animation:hlv-in-left 1.5s var(--hlv-ease) .15s both}
+  .lp-halvane.has-motion .hlv-hand-light .hlv-hand-in{animation:hlv-in-right 1.5s var(--hlv-ease) .25s both}
+  .lp-halvane.has-motion .hlv-eyebrow i{animation:hlv-rule .9s var(--hlv-ease) .65s both}
+  .lp-halvane.has-motion .hlv-eyebrow i:first-child{transform-origin:100%}
+  .lp-halvane.has-motion .hlv-eyebrow i:last-child{transform-origin:0}
+  .lp-halvane.has-motion .hlv-eyebrow span{animation:hlv-fade .75s var(--hlv-ease) .6s both}
+  .lp-halvane.has-motion .hlv-line-in{animation:hlv-line-rise 1s var(--hlv-ease) both;animation-delay:calc(.75s + var(--hlv-l) * .12s)}
+  .lp-halvane.has-motion .hlv-title em{animation:1.2s ease-in-out 1.45s both hlv-glint}
+  .lp-halvane.has-motion .hlv-sub{animation:hlv-fade .8s var(--hlv-ease) 1.2s both}
+  .lp-halvane.has-motion .hlv-spark-core,.lp-halvane.has-motion .hlv-spark-star{animation:hlv-ignite .9s var(--hlv-ease) 1.45s both}
+  .lp-halvane.has-motion .hlv-nav{animation:hlv-fade .85s var(--hlv-ease) 1.2s both}
+  .lp-halvane.has-motion .hlv-corner{animation:hlv-fade .85s var(--hlv-ease) 1.5s both}
+}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .lp-halvane.has-motion .hlv-word{animation:linear both hlv-word;animation-timeline:--hlv-marks;animation-range:entry calc(42% + var(--hlv-wi) * 32% / var(--hlv-wn)) entry calc(56% + var(--hlv-wi) * 34% / var(--hlv-wn))}
+    .lp-halvane.has-motion .hlv-mark{animation:linear both hlv-mark;animation-timeline:--hlv-marks;animation-range:entry calc(12% + var(--hlv-i) * 6%) entry calc(42% + var(--hlv-i) * 6%)}
+    .lp-halvane.has-motion .hlv-svc-pic{animation:linear both hlv-orbit-open;animation-timeline:view();animation-range:entry 5% cover 40%}
+    .lp-halvane.has-motion :is(.hlv-svc-n,.hlv-svc-h,.hlv-svc-p,.hlv-services-head){animation:linear both hlv-up;animation-timeline:view();animation-range:entry 0% entry 85%}
+    .lp-halvane.has-motion .hlv-foot-stone{animation:linear both hlv-foot-l;animation-timeline:--hlv-foot;animation-range:entry 50%}
+    .lp-halvane.has-motion .hlv-foot-light{animation:linear both hlv-foot-r;animation-timeline:--hlv-foot;animation-range:entry 50%}
+    .lp-halvane.has-motion .hlv-foot-spark{animation:linear both hlv-foot-glow;animation-timeline:--hlv-foot;animation-range:entry 80%}
+    .lp-halvane.has-motion .hlv-foot-copy{animation:linear both hlv-up;animation-timeline:--hlv-foot;animation-range:entry 20% entry 75%}
+  }
+}
+
+@media (max-width:1024px){
+  .lp-halvane .hlv-stage{--hlv-w:calc(100cqw / 1440 * 1.75);--hlv-my:61%}
+  .lp-halvane .hlv-links,.lp-halvane .hlv-corner{display:none}
+  .lp-halvane .hlv-title{font-size:min(104px,11.6cqw,9.4cqh)}
+  .lp-halvane .hlv-copy{top:max(104px,12cqh)}
+  .lp-halvane .hlv-services-head{grid-template-columns:1fr}
+  .lp-halvane .hlv-services-head .hlv-p{justify-self:start;margin-top:18px}
+  .lp-halvane .hlv-svc-row{grid-template-columns:1fr 1fr}
+  .lp-halvane .hlv-svc:last-child{grid-column:1/-1}
+  .lp-halvane .hlv-svc:last-child .hlv-svc-pic{aspect-ratio:16/9}
+  .lp-halvane .hlv-work-stage{--hlv-u:calc(100cqw / 1440 * 1.45)}
+  .lp-halvane .hlv-process-stage{grid-template-columns:1fr;align-content:center;row-gap:28px}
+  .lp-halvane .hlv-form{grid-row:1;width:min(440px,60vw,40svh)}
+  .lp-halvane .hlv-steps{margin-top:22px}
+  .lp-halvane .hlv-step{padding:12px 0}
+  .lp-halvane .hlv-foot-hands{--hlv-fw:calc(100cqw / 1440 * 1.5)}
+}
+
+@media (max-width:640px){
+  .lp-halvane .hlv-stage{--hlv-w:calc(100cqw / 1440 * 2.7);--hlv-my:62%}
+  .lp-halvane .hlv-nav{height:68px}
+  .lp-halvane .hlv-brand{font-size:19px}
+  .lp-halvane .hlv-pill{height:40px;padding:0 15px 0 17px;font-size:14px}
+  .lp-halvane .hlv-eyebrow{letter-spacing:.12em;gap:8px;white-space:normal;text-align:center}
+  .lp-halvane .hlv-eyebrow i{width:20px}
+  .lp-halvane .hlv-title{font-size:min(60px,14.6cqw)}
+  .lp-halvane .hlv-copy{top:max(92px,13cqh)}
+  .lp-halvane .hlv-sub{max-width:26ch;font-size:16px}
+  .lp-halvane .hlv-marks{padding:90px 20px}
+  .lp-halvane .hlv-mark{padding:4px 14px;font-size:18px}
+  .lp-halvane .hlv-mark[data-tone="serif"]{font-size:20px}
+  .lp-halvane .hlv-mark[data-tone="wide"]{font-size:13px}
+  .lp-halvane .hlv-mark[data-tone="mono"]{font-size:15px}
+  .lp-halvane .hlv-rule-label i{width:30px}
+  .lp-halvane .hlv-services{border-radius:28px 28px 0 0}
+  .lp-halvane .hlv-svc-row{grid-template-columns:1fr}
+  .lp-halvane .hlv-svc:last-child .hlv-svc-pic{aspect-ratio:4/5}
+  .lp-halvane .hlv-work-stage{--hlv-u:calc(100cqw / 1440 * 2.1)}
+  .lp-halvane .hlv-work-cap b{font-size:20px}
+  .lp-halvane .hlv-work-cap span{font-size:15px}
+  .lp-halvane .hlv-process-stage{padding:70px 20px 40px}
+  .lp-halvane .hlv-process .hlv-p{display:none}
+  .lp-halvane .hlv-step b{font-size:22px}
+  .lp-halvane .hlv-step-p{font-size:15px}
+  .lp-halvane .hlv-foot-hands{--hlv-fw:calc(100cqw / 1440 * 2.4)}
+  .lp-halvane .hlv-foot-bar{flex-direction:column;align-items:flex-start}
+}
+
+@container (max-width:700px){.lp-canvas img{max-width:100%}}
+
+@media (prefers-reduced-motion:reduce){
+  *,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .lp-canvas *,.lp-halvane .hlv-page *,.lp-halvane .hlv-page ::before,.lp-halvane .hlv-page ::after{transition:none!important;animation:none!important}
+  .lp-halvane .hlv-hero{height:100svh}
+  .lp-halvane .hlv-work,.lp-halvane .hlv-process{height:auto}
+  .lp-halvane .hlv-work-stage,.lp-halvane .hlv-process-stage{--hlv-u:calc(100cqw / 1440);height:auto;min-height:100svh;position:relative;container-type:inline-size}
+  .lp-halvane .hlv-work-stage{flex-direction:column;gap:56px;padding:clamp(80px,12svh,120px) clamp(20px,5vw,80px) 110px;display:flex}
+  .lp-halvane .hlv-work-head{position:relative;top:auto;left:auto}
+  .lp-halvane .hlv-orbit-ring{display:none}
+  .lp-halvane .hlv-ring{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:72px 28px;width:auto;height:auto;margin:0;padding:0;list-style:none;display:grid;position:relative;top:auto;left:auto}
+  .lp-halvane .hlv-work-item{z-index:auto;width:auto;position:relative;transform:none;will-change:auto}
+  .lp-halvane .hlv-work-pic::after{display:none}
+  .lp-halvane .hlv-work-cap{opacity:1;margin-top:18px;position:relative;top:auto;transform:none}
+  .lp-halvane .hlv-step{opacity:1}
+  .lp-halvane .hlv-step b{transform:none}
+  .lp-halvane .hlv-form-run{stroke-dashoffset:0}
+  .lp-halvane .hlv-form-pic,.lp-halvane .hlv-form-pic:first-of-type,.lp-halvane .hlv-form-pic:nth-of-type(2){opacity:0}
+  .lp-halvane .hlv-form-pic:last-of-type{opacity:1}
+}
+
+@keyframes hlv-sky{0%{opacity:0}100%{opacity:1}}
+@keyframes hlv-draw{0%{stroke-dasharray:0,1}100%{stroke-dasharray:1,0}}
+@keyframes hlv-star{0%{opacity:0;transform:scale(0) rotate(-90deg)}100%{opacity:1;transform:none}}
+@keyframes hlv-in-left{0%{opacity:0;transform:translate3d(-62%,0,0)}35%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes hlv-in-right{0%{opacity:0;transform:translate3d(62%,0,0)}35%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes hlv-line-rise{0%{transform:translate3d(0,108%,0)}100%{transform:none}}
+@keyframes hlv-fade{0%{opacity:0;transform:translate3d(0,10px,0)}100%{opacity:1;transform:none}}
+@keyframes hlv-rule{0%{transform:scaleX(0)}100%{transform:none}}
+@keyframes hlv-ignite{0%{opacity:0;transform:scale(0)}55%{opacity:1;transform:scale(1.5)}100%{opacity:1;transform:none}}
+@keyframes hlv-glint{0%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes hlv-word{0%{opacity:.16;transform:translate3d(0,10px,0)}100%{opacity:1;transform:none}}
+@keyframes hlv-mark{0%{opacity:0;transform:translate3d(0,14px,0)}100%{opacity:1;transform:none}}
+@keyframes hlv-orbit-open{0%{clip-path:ellipse(28% 7%)}60%{clip-path:ellipse(60% 30%)}100%{clip-path:ellipse(100% 100%)}}
+@keyframes hlv-up{0%{opacity:0;transform:translate3d(0,26px,0)}100%{opacity:1;transform:none}}
+@keyframes hlv-foot-l{0%{translate:-62% -32.7%}100%{translate:0 -32.7%}}
+@keyframes hlv-foot-r{0%{translate:62% -34.2%}100%{translate:0 -34.2%}}
+@keyframes hlv-foot-glow{0%{opacity:0;scale:.35}100%{opacity:1;scale:1}}
+</style>
+</head>
+<body>
+<article id="top" class="lp-canvas lp-halvane has-motion" data-button-treatment="small-ink-pill-with-an-arrow-that-steps-right" data-nav-treatment="a-wordmark-with-a-four-point-star-at-the-left-five-links-split-by-short-vertical-hairlines-the-current-one-underlined-and-a-small-ink-pill-at-the-right-on-the-open-sky" data-card-treatment="no-card-in-the-hero-the-two-reaching-hands-on-the-pale-sky-are-the-picture" style="--lp-accent:#2337ff;--lp-bg:#f1e6dc;--lp-fg:#121214;--lp-secondary:#7f8cff;--lp-on-accent:#ffffff;--lp-cta-radius:999px;--lp-cta-border:0;--lp-cta-shadow:0 10px 24px -12px rgba(18,18,20,.55), inset 0 1px 0 rgba(255,255,255,.14);--lp-cta-hover:translateY(-1px);--lp-cta-icon:&quot;→&quot;;--lp-card-radius:0;--lp-card-border:0;--lp-card-shadow:none;--lp-media-radius:0;--lp-heading-spacing:-.035em;--lp-heading-weight:800"><div class="hlv-page"><section class="hlv-hero" data-motion-section="" data-scrub-stage="true"><div class="hlv-stage"><span class="hlv-sky" aria-hidden="true"><img src="https://cdn.w-nest.net/assets/image/3916203b2869/sky.webp" alt="" fetchpriority="high" decoding="async"></span><i class="hlv-halo" aria-hidden="true"></i><div class="hlv-world" aria-hidden="true"><svg class="hlv-orbits" viewBox="0 0 1440 900" preserveAspectRatio="none"><ellipse class="hlv-orbit hlv-orbit-a" cx="720" cy="520" rx="420" ry="96" pathLength="1" transform="rotate(-7 720 520)"></ellipse><ellipse class="hlv-orbit hlv-orbit-b" cx="720" cy="520" rx="330" ry="150" pathLength="1" transform="rotate(12 720 520)"></ellipse><ellipse class="hlv-orbit hlv-orbit-c" cx="720" cy="520" rx="560" ry="70" pathLength="1" transform="rotate(3 720 520)"></ellipse></svg><svg class="hlv-star" style="--hlv-x:96;--hlv-y:214;--hlv-s:1;--hlv-i:0" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C.7-2.6 2.6-.7 10 0 2.6.7.7 2.6 0 10-.7 2.6-2.6.7-10 0-2.6-.7-.7-2.6 0-10Z"></path></svg><svg class="hlv-star" style="--hlv-x:1288;--hlv-y:132;--hlv-s:0.8;--hlv-i:1" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C.7-2.6 2.6-.7 10 0 2.6.7.7 2.6 0 10-.7 2.6-2.6.7-10 0-2.6-.7-.7-2.6 0-10Z"></path></svg><svg class="hlv-star" style="--hlv-x:262;--hlv-y:742;--hlv-s:0.7;--hlv-i:2" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C.7-2.6 2.6-.7 10 0 2.6.7.7 2.6 0 10-.7 2.6-2.6.7-10 0-2.6-.7-.7-2.6 0-10Z"></path></svg><svg class="hlv-star" style="--hlv-x:1180;--hlv-y:802;--hlv-s:1;--hlv-i:3" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C.7-2.6 2.6-.7 10 0 2.6.7.7 2.6 0 10-.7 2.6-2.6.7-10 0-2.6-.7-.7-2.6 0-10Z"></path></svg><svg class="hlv-star" style="--hlv-x:566;--hlv-y:352;--hlv-s:0.55;--hlv-i:4" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C.7-2.6 2.6-.7 10 0 2.6.7.7 2.6 0 10-.7 2.6-2.6.7-10 0-2.6-.7-.7-2.6 0-10Z"></path></svg><svg class="hlv-star" style="--hlv-x:968;--hlv-y:664;--hlv-s:0.6;--hlv-i:5" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C.7-2.6 2.6-.7 10 0 2.6.7.7 2.6 0 10-.7 2.6-2.6.7-10 0-2.6-.7-.7-2.6 0-10Z"></path></svg><svg class="hlv-star" style="--hlv-x:1372;--hlv-y:560;--hlv-s:0.75;--hlv-i:6" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C.7-2.6 2.6-.7 10 0 2.6.7.7 2.6 0 10-.7 2.6-2.6.7-10 0-2.6-.7-.7-2.6 0-10Z"></path></svg><svg class="hlv-star" style="--hlv-x:48;--hlv-y:520;--hlv-s:0.6;--hlv-i:7" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C.7-2.6 2.6-.7 10 0 2.6.7.7 2.6 0 10-.7 2.6-2.6.7-10 0-2.6-.7-.7-2.6 0-10Z"></path></svg><div class="hlv-hands"><span class="hlv-hand hlv-hand-stone"><span class="hlv-hand-in"><img src="https://cdn.w-nest.net/assets/image/0300d5650d28/hand-marble.webp" alt="" fetchpriority="high" decoding="async"></span><span class="hlv-hand-in hlv-lit"><img src="https://cdn.w-nest.net/assets/image/d84603a5af09/hand-marble-lit.webp" alt="" decoding="async"></span><i class="hlv-vein" style="--hlv-mask:url(https://cdn.w-nest.net/assets/image/0300d5650d28/hand-marble.webp)"></i></span><span class="hlv-hand hlv-hand-light"><span class="hlv-hand-in"><img src="https://cdn.w-nest.net/assets/image/ff7b8912221a/hand-glass.webp" alt="" fetchpriority="high" decoding="async"></span></span><span class="hlv-spark"><i class="hlv-spark-core"></i><svg class="hlv-spark-star" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C.7-2.6 2.6-.7 10 0 2.6.7.7 2.6 0 10-.7 2.6-2.6.7-10 0-2.6-.7-.7-2.6 0-10Z"></path></svg></span></div></div><i class="hlv-flood" aria-hidden="true"></i><i class="hlv-flood hlv-flood-blue" aria-hidden="true"></i><span class="hlv-flare" aria-hidden="true"><svg class="hlv-flare-star" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C.7-2.6 2.6-.7 10 0 2.6.7.7 2.6 0 10-.7 2.6-2.6.7-10 0-2.6-.7-.7-2.6 0-10Z"></path></svg></span><nav class="hlv-nav" aria-label="Nexov Labs navigation"><a class="hlv-brand" href="#top"><svg class="hlv-brand-star" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C.7-2.6 2.6-.7 10 0 2.6.7.7 2.6 0 10-.7 2.6-2.6.7-10 0-2.6-.7-.7-2.6 0-10Z"></path></svg>NEXOV LABS</a><ul class="hlv-links"><li><a href="#top" aria-current="page">Home</a></li><li><a href="#chapter-3">Work</a></li><li><a href="#chapter-2">Capabilities</a></li><li><a href="#chapter-4">Process</a></li><li><a href="#contact">Contact</a></li></ul><a class="hlv-pill" href="#chapter-3">Explore Our Work<span aria-hidden="true">→</span></a></nav><div class="hlv-copy"><p class="hlv-eyebrow"><i aria-hidden="true"></i><span>Engineering · Intelligence · Innovation</span><i aria-hidden="true"></i></p><h1 class="hlv-title" aria-label="We Engineer What’s Next."><span class="hlv-line" aria-hidden="true" style="--hlv-l:0"><span class="hlv-line-in">We Engineer</span></span><span class="hlv-line" aria-hidden="true" style="--hlv-l:1"><span class="hlv-line-in">What’s <em>Next.</em></span></span></h1><p class="hlv-sub">From ambitious ideas to intelligent digital products, we engineer software, systems and experiences designed to move technology forward.</p></div><p class="hlv-corner"><span>Imagine</span><span>Engineer</span><span>Evolve</span></p></div></section><div class="hlv-pair"><section id="chapter-1" class="hlv-marks" data-motion-section=""><div class="hlv-marks-in"><p class="hlv-rule-label"><i aria-hidden="true"></i><span>The Nexov Labs approach</span><i aria-hidden="true"></i></p><ul class="hlv-mark-row"><li class="hlv-mark" data-tone="wide" style="--hlv-i:0">NEXOV</li><li class="hlv-mark" data-tone="bold" style="--hlv-i:1">NEXOV LABS</li><li class="hlv-mark" data-tone="wide" style="--hlv-i:2">NEXOV STUDIO</li><li class="hlv-mark" data-tone="mono" style="--hlv-i:3">NEXOV DIGITAL</li></ul><h2 class="hlv-statement" aria-label="Ideas are everywhere. Engineering makes them possible."><span class="hlv-word" aria-hidden="true" style="--hlv-wi:0;--hlv-wn:7">Ideas</span> <span class="hlv-word" aria-hidden="true" style="--hlv-wi:1;--hlv-wn:7">are</span> <span class="hlv-word" aria-hidden="true" style="--hlv-wi:2;--hlv-wn:7">everywhere.</span> <span class="hlv-word" aria-hidden="true" style="--hlv-wi:3;--hlv-wn:7">Engineering</span> <span class="hlv-word" aria-hidden="true" style="--hlv-wi:4;--hlv-wn:7">makes</span> <span class="hlv-word" aria-hidden="true" style="--hlv-wi:5;--hlv-wn:7">them</span> <span class="hlv-word" aria-hidden="true" style="--hlv-wi:6;--hlv-wn:7">possible.</span></h2><p class="hlv-marks-p">Nexov Labs is where ideas become working technology. We bring together product thinking, software engineering and intelligent systems to create digital experiences that solve real problems and scale beyond expectations.</p></div></section><section id="chapter-2" class="hlv-services" data-motion-section=""><div class="hlv-services-head"><p class="hlv-label">What we build</p><h2 class="hlv-h2">Technology built beyond the ordinary.</h2><p class="hlv-p">From the first product concept to the underlying engineering, we build the digital foundations that help ideas grow into real-world solutions.</p></div><ol class="hlv-svc-row"><li class="hlv-svc" style="--hlv-i:0"><span class="hlv-svc-pic"><img src="https://cdn.w-nest.net/assets/image/12d98645c48a/svc-1.webp" alt="" loading="lazy" decoding="async"></span><span class="hlv-svc-n">01</span><h3 class="hlv-svc-h">Product Engineering</h3><p class="hlv-svc-p">We transform concepts into reliable digital products through thoughtful architecture, modern development and purposeful engineering.</p></li><li class="hlv-svc" style="--hlv-i:1"><span class="hlv-svc-pic"><img src="https://cdn.w-nest.net/assets/image/1e83c7d44002/svc-2.webp" alt="" loading="lazy" decoding="async"></span><span class="hlv-svc-n">02</span><h3 class="hlv-svc-h">AI &amp; Intelligent Systems</h3><p class="hlv-svc-p">We build intelligent applications, AI-powered workflows and connected systems that make technology more capable and useful.</p></li><li class="hlv-svc" style="--hlv-i:2"><span class="hlv-svc-pic"><img src="https://cdn.w-nest.net/assets/image/726046955476/svc-3.webp" alt="" loading="lazy" decoding="async"></span><span class="hlv-svc-n">03</span><h3 class="hlv-svc-h">Platforms &amp; Experiences</h3><p class="hlv-svc-p">We create scalable web platforms, applications and interactive experiences designed for performance, usability and growth.</p></li></ol></section></div><section id="chapter-3" class="hlv-work" data-motion-section="" data-scrub-stage="true"><div class="hlv-work-stage"><div class="hlv-work-head"><p class="hlv-label">Selected work</p><h2 class="hlv-h2">Engineering ideas into reality.</h2><p class="hlv-p">Every product begins with a problem worth solving. Explore the digital experiences, platforms and engineering work shaped by our approach.</p></div><div class="hlv-orbit-ring" aria-hidden="true"><svg viewBox="-600 -110 1200 220" preserveAspectRatio="none"><ellipse cx="0" cy="0" rx="560" ry="92"></ellipse></svg></div><ul class="hlv-ring"><li class="hlv-work-item" style="--hlv-i:0"><span class="hlv-work-pic"><img src="https://cdn.w-nest.net/assets/image/84d61f343be5/work-1.webp" alt="Digital Products: Product concepts transformed into functional digital experiences." loading="lazy" decoding="async"></span><span class="hlv-work-cap"><b>Digital Products</b><span>Product concepts transformed into functional digital experiences.</span></span></li><li class="hlv-work-item" style="--hlv-i:1"><span class="hlv-work-pic"><img src="https://cdn.w-nest.net/assets/image/3b9b8133b21a/work-2.webp" alt="Intelligent Systems: Exploring practical applications of AI and connected technology." loading="lazy" decoding="async"></span><span class="hlv-work-cap"><b>Intelligent Systems</b><span>Exploring practical applications of AI and connected technology.</span></span></li><li class="hlv-work-item" style="--hlv-i:2"><span class="hlv-work-pic"><img src="https://cdn.w-nest.net/assets/image/08921649af87/work-3.webp" alt="Web Platforms: Scalable digital platforms engineered for modern needs." loading="lazy" decoding="async"></span><span class="hlv-work-cap"><b>Web Platforms</b><span>Scalable digital platforms engineered for modern needs.</span></span></li><li class="hlv-work-item" style="--hlv-i:3"><span class="hlv-work-pic"><img src="https://cdn.w-nest.net/assets/image/7ac08a31bd33/work-4.webp" alt="Interactive Experiences: Technology and interaction brought together through thoughtful engineering." loading="lazy" decoding="async"></span><span class="hlv-work-cap"><b>Interactive Experiences</b><span>Technology and interaction brought together through thoughtful engineering.</span></span></li></ul></div></section><section id="chapter-4" class="hlv-process" data-motion-section="" data-scrub-stage="true"><div class="hlv-process-stage"><div class="hlv-process-copy"><p class="hlv-label">Our process</p><h2 class="hlv-h2">From first thought to what’s next.</h2><p class="hlv-p">Great technology is never accidental. We follow a considered engineering process that takes ideas from early discovery to reliable, evolving products.</p><ol class="hlv-steps"><li class="hlv-step" style="--hlv-i:0"><span class="hlv-step-n">01</span><b>Discover</b><span class="hlv-step-p">We understand the problem, define the opportunity and establish a clear direction for the product.</span></li><li class="hlv-step" style="--hlv-i:1"><span class="hlv-step-n">02</span><b>Engineer</b><span class="hlv-step-p">We shape the architecture, develop the experience and turn the concept into working technology.</span></li><li class="hlv-step" style="--hlv-i:2"><span class="hlv-step-n">03</span><b>Evolve</b><span class="hlv-step-p">We test, refine and launch, building a foundation that can adapt and grow over time.</span></li></ol></div><div class="hlv-form" aria-hidden="true"><svg class="hlv-form-ring" viewBox="-110 -110 220 220"><circle r="100" pathLength="1" class="hlv-form-track"></circle><circle r="100" pathLength="1" class="hlv-form-run"></circle></svg><span class="hlv-form-pic" style="--hlv-i:0"><img src="https://cdn.w-nest.net/assets/image/a292c8ad61af/form-rough.webp" alt="" loading="lazy" decoding="async"></span><span class="hlv-form-pic" style="--hlv-i:1"><img src="https://cdn.w-nest.net/assets/image/e8576b40c4bb/form-polished.webp" alt="" loading="lazy" decoding="async"></span><span class="hlv-form-pic" style="--hlv-i:2"><img src="https://cdn.w-nest.net/assets/image/37c9a83ede11/form-lit.webp" alt="" loading="lazy" decoding="async"></span></div></div></section><footer id="contact" class="hlv-footer"><span class="hlv-foot-sky" aria-hidden="true"><img src="https://cdn.w-nest.net/assets/image/3916203b2869/sky.webp" alt="" loading="lazy" decoding="async"></span><div class="hlv-foot-hands" aria-hidden="true"><span class="hlv-foot-hand hlv-foot-stone"><img src="https://cdn.w-nest.net/assets/image/0300d5650d28/hand-marble.webp" alt="" loading="lazy" decoding="async"></span><span class="hlv-foot-hand hlv-foot-light"><img src="https://cdn.w-nest.net/assets/image/ff7b8912221a/hand-glass.webp" alt="" loading="lazy" decoding="async"></span><i class="hlv-foot-spark"></i></div><div class="hlv-foot-copy"><p class="hlv-foot-line">Let’s build <em>what’s next.</em></p><a class="hlv-pill hlv-pill-big" href="#top">Start a Project<span aria-hidden="true">→</span></a></div><div class="hlv-foot-bar"><a class="hlv-brand" href="#top"><svg class="hlv-brand-star" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10C.7-2.6 2.6-.7 10 0 2.6.7.7 2.6 0 10-.7 2.6-2.6.7-10 0-2.6-.7-.7-2.6 0-10Z"></path></svg>NEXOV LABS</a><ul><li><a href="#chapter-2">Capabilities</a></li><li><a href="#chapter-3">Work</a></li><li><a href="#chapter-4">Process</a></li><li><a href="#contact">Contact</a></li></ul><p>Engineering ideas into intelligent digital experiences. © 2026 Nexov Labs. Built for what comes next.</p></div></footer></div></article>
+<script>
+(() => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sections = document.querySelectorAll("[data-motion-section]");
+  if (reduced || typeof IntersectionObserver === "undefined") {
+    sections.forEach((s) => s.classList.add("is-visible"));
+    return;
+  }
+
+  const visObs = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add("is-visible");
+        visObs.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  sections.forEach((s) => visObs.observe(s));
+
+  const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const stages = Array.from(document.querySelectorAll("[data-scrub-stage]")).map((el) => ({
+    el,
+    ease: (() => {
+      const n = Number(el.getAttribute("data-scrub-ease"));
+      return n > 0 && n <= 1 ? n : 0.22;
+    })(),
+    top: 0,
+    dist: 0,
+    target: 0,
+    current: 0,
+    lastStr: "",
+    visible: true,
+    frame: 0,
+    lastTime: 0,
+  }));
+
+  const measureAll = () => {
+    const sy = window.scrollY;
+    const vh = window.innerHeight;
+    for (const s of stages) {
+      const r = s.el.getBoundingClientRect();
+      s.top = r.top + sy;
+      s.dist = Math.max(0, r.height - vh);
+    }
+  };
+
+  const publish = (s) => {
+    const str = s.current.toFixed(4);
+    if (str !== s.lastStr) {
+      s.lastStr = str;
+      s.el.style.setProperty("--scrub-progress", str);
+    }
+  };
+
+  const stop = (s) => {
+    if (s.frame) {
+      cancelAnimationFrame(s.frame);
+      s.frame = 0;
+    }
+    s.lastTime = 0;
+  };
+
+  const tick = (s, now) => {
+    const dt = s.lastTime ? Math.min(0.05, (now - s.lastTime) / 1000) : 1 / 60;
+    s.lastTime = now;
+    const alpha = 1 - Math.pow(1 - s.ease, dt * 60);
+    s.current += (s.target - s.current) * alpha;
+    if (Math.abs(s.target - s.current) < 0.0005) {
+      s.current = s.target;
+      publish(s);
+      s.frame = 0;
+      s.lastTime = 0;
+      return;
+    }
+    publish(s);
+    s.frame = requestAnimationFrame((t) => tick(s, t));
+  };
+
+  const start = (s) => {
+    if (!s.frame && s.visible && s.dist > 0) {
+      s.frame = requestAnimationFrame((t) => tick(s, t));
+    }
+  };
+
+  const updateTargets = () => {
+    const sy = window.scrollY;
+    for (const s of stages) {
+      if (s.dist <= 0) continue;
+      s.target = clamp((sy - s.top) / s.dist);
+      if (!s.visible) {
+        s.current = s.target;
+        publish(s);
+      } else {
+        start(s);
+      }
+    }
+  };
+
+  const stageObs = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const s = stages.find((item) => item.el === e.target);
+      if (!s) continue;
+      s.visible = e.isIntersecting;
+      if (s.visible) start(s);
+      else stop(s);
+    }
+  }, { rootMargin: "160px 0px" });
+
+  measureAll();
+  const sy0 = window.scrollY;
+  for (const s of stages) {
+    s.target = s.dist > 0 ? clamp((sy0 - s.top) / s.dist) : 0;
+    s.current = s.target;
+    publish(s);
+    stageObs.observe(s.el);
+  }
+
+  let resizeTimer = 0;
+  const onResize = () => {
+    if (resizeTimer) cancelAnimationFrame(resizeTimer);
+    resizeTimer = requestAnimationFrame(() => {
+      resizeTimer = 0;
+      measureAll();
+      updateTargets();
+    });
+  };
+
+  window.addEventListener("scroll", updateTargets, { passive: true });
+  window.addEventListener("resize", onResize, { passive: true });
+  window.addEventListener("load", onResize, { once: true });
+  if (typeof ResizeObserver !== "undefined") {
+    const page = document.querySelector(".hlv-page");
+    if (page) new ResizeObserver(onResize).observe(page);
+  }
+  document.addEventListener("visibilitychange", () => {
+    for (const s of stages) {
+      if (document.hidden) stop(s);
+      else start(s);
+    }
+  });
+})();
+</script>
+</body>
+</html>
